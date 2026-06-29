@@ -17,20 +17,20 @@ from extensions import db
 from models import User, Sale
 
 PRODUCTS = [
-    ("Wireless Mouse", "Electronics"),
-    ("Mechanical Keyboard", "Electronics"),
-    ("USB-C Hub", "Electronics"),
-    ("Office Chair", "Furniture"),
-    ("Standing Desk", "Furniture"),
-    ("Notebook Set", "Stationery"),
-    ("Gel Pens (Pack of 12)", "Stationery"),
-    ("Coffee Mug", "Home & Living"),
-    ("Desk Lamp", "Home & Living"),
-    ("Backpack", "Accessories"),
+    ("Amul Butter", "Dairy"),
+    ("Aashirvaad Atta", "Groceries"),
+    ("Tata Tea Gold", "Beverages"),
+    ("Fortune Sunflower Oil", "Groceries"),
+    ("Parle-G Biscuits", "Snacks"),
+    ("Britannia Bread", "Bakery"),
+    ("Surf Excel", "Household"),
+    ("Colgate Toothpaste", "Personal Care"),
+    ("Clinic Plus Shampoo", "Personal Care"),
+    ("Maggi Noodles", "Food"),
 ]
 
-REGIONS = ["North", "South", "East", "West"]
-CUSTOMERS = ["Acme Corp", "Globex Inc", "Initech", "Umbrella LLC", "Wayne Enterprises", "Stark Industries"]
+REGIONS = ["Punjab","Haryana","Delhi","Rajasthan","Maharashtra","Karnataka","Tamil Nadu","Gujarat"]
+CUSTOMERS = ["Rahul Sharma","Priya Verma","Amit Singh","Neha Gupta","Rohan Mehta","Sneha Patel"]
 
 
 def run():
@@ -38,7 +38,7 @@ def run():
     with app.app_context():
         user = User.query.filter_by(username="demo").first()
         if not user:
-            user = User(username="demo", email="demo@example.com", full_name="Demo User")
+            user = User(username="demo", email="rahul@example.in", full_name="Rahul Sharma")
             user.set_password("demo1234")
             db.session.add(user)
             db.session.commit()
@@ -56,7 +56,7 @@ def run():
         for days_ago in range(0, 180, 3):  # roughly one sale every 3 days for 6 months
             product_name, category = random.choice(PRODUCTS)
             quantity = random.randint(1, 8)
-            unit_price = round(random.uniform(8, 250), 2)
+            unit_price = round(random.uniform(100, 5000), 2)
             sale = Sale(
                 user_id=user.id,
                 product_name=product_name,
